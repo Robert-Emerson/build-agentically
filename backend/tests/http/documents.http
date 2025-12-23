@@ -1,0 +1,46 @@
+@host = http://localhost:8000
+
+### First create a project for document testing
+# @name createProject
+POST {{host}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "Document Test Project",
+  "description": "Project for testing document APIs"
+}
+
+### List all documents in a project (should be empty)
+GET {{host}}/api/projects/{{createProject.id}}/documents
+
+### Create a document
+# @name createDocument
+POST {{host}}/api/projects/{{createProject.id}}/documents
+Content-Type: application/json
+
+{
+  "title": "Introduction",
+  "content": "# Introduction\n\nThis paper explores...",
+  "document_type": "paper"
+}
+
+### Get a document
+GET {{host}}/api/projects/{{createProject.id}}/documents/{{createDocument.id}}
+
+### Update a document (creates version history)
+PATCH {{host}}/api/projects/{{createProject.id}}/documents/{{createDocument.id}}
+Content-Type: application/json
+
+{
+  "content": "# Introduction\n\nThis paper explores multi-agent systems...",
+  "change_summary": "Added more detail to introduction"
+}
+
+### Get document versions (should have 1 version now)
+GET {{host}}/api/projects/{{createProject.id}}/documents/{{createDocument.id}}/versions
+
+### Cleanup: Delete document
+DELETE {{host}}/api/projects/{{createProject.id}}/documents/{{createDocument.id}}
+
+### Cleanup: Delete project
+DELETE {{host}}/api/projects/{{createProject.id}}

@@ -1,0 +1,9 @@
+backend/.pytest_cache
+backend/.venv
+**/__pycache__/
+backend/data/app.db
+
+frontend/node_modules/
+frontend/.svelte-kit/
+frontend/playwright-report/
+frontend/test-results/

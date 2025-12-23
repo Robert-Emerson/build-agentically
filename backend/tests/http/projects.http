@@ -1,0 +1,32 @@
+@host = http://localhost:8000
+
+### Health Check
+GET {{host}}/health
+
+### List all projects
+GET {{host}}/api/projects
+
+### Create a project
+# @name createProject
+POST {{host}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "My Research Paper",
+  "description": "A paper on multi-agent systems"
+}
+
+### Get the created project
+GET {{host}}/api/projects/{{createProject.id}}
+
+### Update a project
+PATCH {{host}}/api/projects/{{createProject.id}}
+Content-Type: application/json
+
+{
+  "name": "Updated Paper Title",
+  "status": "in_progress"
+}
+
+### Delete a project
+DELETE {{host}}/api/projects/{{createProject.id}}

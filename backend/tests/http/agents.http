@@ -1,0 +1,49 @@
+@host = http://localhost:8000
+
+### List all available agents
+GET {{host}}/api/agents
+
+### Get research_writer agent info
+GET {{host}}/api/agents/research_writer
+
+### Get ml_engineer agent info
+GET {{host}}/api/agents/ml_engineer
+
+### Get data_scientist agent info
+GET {{host}}/api/agents/data_scientist
+
+### Get non-existent agent (should return 404)
+GET {{host}}/api/agents/nonexistent
+
+### Execute research_writer agent (requires ANTHROPIC_API_KEY or OPENAI_API_KEY)
+# Note: This will return 503 if no API key is configured
+POST {{host}}/api/agents/research_writer/execute
+Content-Type: application/json
+
+{
+  "user_message": "Help me write an introduction for a paper about multi-agent systems in AI research."
+}
+
+### Execute with conversation history
+POST {{host}}/api/agents/research_writer/execute
+Content-Type: application/json
+
+{
+  "user_message": "Can you make it more concise?",
+  "conversation_history": [
+    {"role": "user", "content": "Help me write an introduction for a paper about multi-agent systems."},
+    {"role": "assistant", "content": "Here is a draft introduction for your paper on multi-agent systems..."}
+  ]
+}
+
+### Stream agent response (SSE)
+# Note: This returns Server-Sent Events, best tested with curl:
+# curl -N -H "Content-Type: application/json" \
+#   -d '{"user_message":"Write a haiku about AI"}' \
+#   http://localhost:8000/api/agents/research_writer/stream
+POST {{host}}/api/agents/research_writer/stream
+Content-Type: application/json
+
+{
+  "user_message": "Write a haiku about artificial intelligence."
+}
